@@ -41,6 +41,14 @@
             btnAdd = new Button();
             btnEdit = new Button();
             btnDel = new Button();
+            txtMin = new TextBox();
+            txtMax = new TextBox();
+            label5 = new Label();
+            label6 = new Label();
+            label7 = new Label();
+            cbbBoLocCategory = new ComboBox();
+            label8 = new Label();
+            btnLoc = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvSanPham).BeginInit();
             SuspendLayout();
             // 
@@ -48,9 +56,9 @@
             // 
             dgvSanPham.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSanPham.Dock = DockStyle.Bottom;
-            dgvSanPham.Location = new Point(0, 191);
+            dgvSanPham.Location = new Point(0, 343);
             dgvSanPham.Name = "dgvSanPham";
-            dgvSanPham.Size = new Size(800, 259);
+            dgvSanPham.Size = new Size(928, 358);
             dgvSanPham.TabIndex = 0;
             dgvSanPham.CellClick += dgvSanPham_CellClick;
             // 
@@ -159,11 +167,87 @@
             btnDel.UseVisualStyleBackColor = true;
             btnDel.Click += btnDel_Click;
             // 
+            // txtMin
+            // 
+            txtMin.Location = new Point(93, 237);
+            txtMin.Name = "txtMin";
+            txtMin.Size = new Size(121, 23);
+            txtMin.TabIndex = 14;
+            // 
+            // txtMax
+            // 
+            txtMax.Location = new Point(316, 237);
+            txtMax.Name = "txtMax";
+            txtMax.Size = new Size(121, 23);
+            txtMax.TabIndex = 15;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(14, 202);
+            label5.Name = "label5";
+            label5.Size = new Size(33, 15);
+            label5.TabIndex = 16;
+            label5.Text = "Price";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(14, 240);
+            label6.Name = "label6";
+            label6.Size = new Size(28, 15);
+            label6.TabIndex = 17;
+            label6.Text = "Min";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(259, 240);
+            label7.Name = "label7";
+            label7.Size = new Size(29, 15);
+            label7.TabIndex = 18;
+            label7.Text = "Max";
+            // 
+            // cbbBoLocCategory
+            // 
+            cbbBoLocCategory.FormattingEnabled = true;
+            cbbBoLocCategory.Location = new Point(93, 286);
+            cbbBoLocCategory.Name = "cbbBoLocCategory";
+            cbbBoLocCategory.Size = new Size(121, 23);
+            cbbBoLocCategory.TabIndex = 20;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(2, 290);
+            label8.Name = "label8";
+            label8.Size = new Size(55, 15);
+            label8.TabIndex = 19;
+            label8.Text = "Category";
+            // 
+            // btnLoc
+            // 
+            btnLoc.Location = new Point(316, 290);
+            btnLoc.Name = "btnLoc";
+            btnLoc.Size = new Size(75, 23);
+            btnLoc.TabIndex = 21;
+            btnLoc.Text = "Lọc";
+            btnLoc.UseVisualStyleBackColor = true;
+            btnLoc.Click += btnLoc_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(928, 701);
+            Controls.Add(btnLoc);
+            Controls.Add(cbbBoLocCategory);
+            Controls.Add(label8);
+            Controls.Add(label7);
+            Controls.Add(label6);
+            Controls.Add(label5);
+            Controls.Add(txtMax);
+            Controls.Add(txtMin);
             Controls.Add(btnDel);
             Controls.Add(btnEdit);
             Controls.Add(btnAdd);
@@ -200,5 +284,13 @@
         private Button btnAdd;
         private Button btnEdit;
         private Button btnDel;
+        private TextBox txtMin;
+        private TextBox txtMax;
+        private Label label5;
+        private Label label6;
+        private Label label7;
+        private ComboBox cbbBoLocCategory;
+        private Label label8;
+        private Button btnLoc;
     }
 }

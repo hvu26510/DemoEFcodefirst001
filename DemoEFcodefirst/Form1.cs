@@ -34,7 +34,21 @@ namespace DemoEFcodefirst
             txtName.Text = "";
             txtPrice.Text = "";
             cbbCategory.SelectedIndex = -1;
-            
+
+
+
+            var categorylist = db.Categories.ToList();
+
+            Category c = new Category();
+            c.ID = 0;
+            c.CategoryName = "<No choice>";
+
+            categorylist.Insert(0, c);
+
+            cbbBoLocCategory.DataSource = categorylist;
+            cbbBoLocCategory.DisplayMember = "CategoryName";
+            cbbBoLocCategory.ValueMember = "ID";
+
 
             dgvSanPham.DataSource = list;
         }
@@ -106,7 +120,7 @@ namespace DemoEFcodefirst
                 db.Products.Remove(p);
 
                 db.SaveChanges();
-                
+
                 LoadData();
                 MessageBox.Show("Da xoa");
             }
@@ -114,6 +128,34 @@ namespace DemoEFcodefirst
             {
                 MessageBox.Show("Khong tim thay");
             }
+        }
+
+        private void btnLoc_Click(object sender, EventArgs e)
+        {
+            dgvSanPham.DataSource = null;
+
+            int.TryParse(txtMin.Text, out int min);
+            int.TryParse(txtMax.Text, out int max);
+
+            int selectedCategory = int.Parse(cbbBoLocCategory.SelectedValue.ToString());
+            //MessageBox.Show(min.ToString());
+
+            //1 lay data
+            var list = db.Products.Include(x => x.category).Where( x=>
+
+            ((min < max)? (x.Price >= min && x.Price <= max) : true)
+            &&
+            ((selectedCategory==0)? true:(x.CategoryID == selectedCategory)) 
+
+                ).Select(x => new
+            {
+                x.ID,
+                x.Name,
+                x.Price,
+                x.category.CategoryName
+            }).ToList();
+
+            dgvSanPham.DataSource = list;
         }
     }
 }

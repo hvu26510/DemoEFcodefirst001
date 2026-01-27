@@ -104,5 +104,23 @@ namespace DemoEFcodefirst
             //Load lai trang
             LoadData();
         }
+
+        private void btnFind_Click(object sender, EventArgs e)
+        {
+            // đọc dữ liệu cần tìm
+            var findStr = txtTimKiem.Text;
+
+            // truy van theo dieu kien
+            var list = db.Categories.Where(x=>x.CategoryName.Contains(findStr))
+                .Select(x => new
+            {
+                x.ID,
+                x.CategoryName
+            }).ToList();
+
+            //Gán dữ liệu vừa đọc cho DataSource của dgv
+            dgvCategory.DataSource = list;
+
+        }
     }
 }

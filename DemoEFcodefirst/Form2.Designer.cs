@@ -36,6 +36,8 @@
             btnAdd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
+            txtTimKiem = new TextBox();
+            btnFind = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvCategory).BeginInit();
             SuspendLayout();
             // 
@@ -111,11 +113,30 @@
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 
+            // txtTimKiem
+            // 
+            txtTimKiem.Location = new Point(12, 145);
+            txtTimKiem.Name = "txtTimKiem";
+            txtTimKiem.Size = new Size(194, 23);
+            txtTimKiem.TabIndex = 8;
+            // 
+            // btnFind
+            // 
+            btnFind.Location = new Point(246, 144);
+            btnFind.Name = "btnFind";
+            btnFind.Size = new Size(75, 23);
+            btnFind.TabIndex = 9;
+            btnFind.Text = "Find";
+            btnFind.UseVisualStyleBackColor = true;
+            btnFind.Click += btnFind_Click;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 462);
+            Controls.Add(btnFind);
+            Controls.Add(txtTimKiem);
             Controls.Add(btnDelete);
             Controls.Add(btnEdit);
             Controls.Add(btnAdd);
@@ -142,5 +163,7 @@
         private Button btnAdd;
         private Button btnEdit;
         private Button btnDelete;
+        private TextBox txtTimKiem;
+        private Button btnFind;
     }
 }
